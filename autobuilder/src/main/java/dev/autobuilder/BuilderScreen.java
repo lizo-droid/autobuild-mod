@@ -91,9 +91,9 @@ public class BuilderScreen extends Screen {
                 message = "Building " + b.total() + " blocks";
             }
         }).bounds(x, y, bw, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Pause"), btn -> b.pause("by you"))
+        addRenderableWidget(Button.builder(Component.literal("Pause"), btn -> { b.pause("by you"); message = "Paused"; })
                 .bounds(x + bw + 4, y, bw, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("§cStop"), btn -> b.stop())
+        addRenderableWidget(Button.builder(Component.literal("§cStop"), btn -> { b.stop(); message = "Stopped"; })
                 .bounds(x + 2 * (bw + 4), y, bw, 20).build());
         y += 26;
 
@@ -162,40 +162,40 @@ public class BuilderScreen extends Screen {
         super.render(g, mouseX, mouseY, partial);
         Builder b = AutoBuilderMod.builder();
 
-        g.drawCenteredString(this.font, "§6Auto Builder", this.width / 2, 12, 0xFFFFFF);
-        g.drawString(this.font, "Max price per item:", priceLabelX, priceLabelY, 0xFFFFFF, true);
+        g.drawCenteredString(this.font, "§6Auto Builder", this.width / 2, 12, 0xFFFFFFFF);
+        g.drawString(this.font, "Max price per item:", priceLabelX, priceLabelY, 0xFFFFFFFF, true);
         if (AutoBuilderMod.schematicNames().isEmpty()) {
             g.drawCenteredString(this.font, "§7Put .litematic / .schem files in .minecraft/" + AutoBuilderMod.config().schematicsDir,
-                    this.width / 2, 34, 0xFFFFFF);
+                    this.width / 2, 34, 0xFFFFFFFF);
         }
 
         int y = statusY;
         int x = statusX;
-        g.drawString(this.font, "§7State: §a" + b.state + " §7- §f" + b.status, x, y, 0xFFFFFF, true);
+        g.drawString(this.font, "§7State: §a" + b.state + " §7- §f" + b.status, x, y, 0xFFFFFFFF, true);
         y += 11;
         g.drawString(this.font, "§7Placed §f" + b.placed() + "  §7Remaining §f" + b.remaining()
-                + "  §7Skipped §c" + b.failed(), x, y, 0xFFFFFF, true);
+                + "  §7Skipped §c" + b.failed(), x, y, 0xFFFFFFFF, true);
         y += 11;
         String note = !message.isEmpty() ? message : b.lastMessage;
         if (!note.isEmpty()) {
-            g.drawString(this.font, "§e" + note, x, y, 0xFFFFFF, true);
+            g.drawString(this.font, "§e" + note, x, y, 0xFFFFFFFF, true);
             y += 11;
         }
         y += 3;
         Map<Item, Integer> need = b.materialsNeeded();
         if (!need.isEmpty()) {
-            g.drawString(this.font, "§7Still needed (have):", x, y, 0xFFFFFF, true);
+            g.drawString(this.font, "§7Still needed (have):", x, y, 0xFFFFFFFF, true);
             y += 11;
             int shown = 0;
             for (Map.Entry<Item, Integer> e : need.entrySet()) {
                 if (shown++ >= 6) {
-                    g.drawString(this.font, "§8...and " + (need.size() - 6) + " more", x, y, 0xFFFFFF, true);
+                    g.drawString(this.font, "§8...and " + (need.size() - 6) + " more", x, y, 0xFFFFFFFF, true);
                     break;
                 }
                 int have = AuctionBuyer.count(Minecraft.getInstance(), e.getKey());
                 String col = have >= e.getValue() ? "§a" : "§c";
                 g.drawString(this.font, " " + new ItemStack(e.getKey()).getHoverName().getString() + " x" + e.getValue()
-                        + " " + col + "(" + have + ")", x, y, 0xFFFFFF, true);
+                        + " " + col + "(" + have + ")", x, y, 0xFFFFFFFF, true);
                 y += 10;
             }
         }

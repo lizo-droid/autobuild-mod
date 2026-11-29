@@ -87,7 +87,7 @@ public class AutoBuilderMod implements ClientModInitializer {
         if (!builder.lastMessage.isEmpty()) lines.add("§7" + builder.lastMessage);
         int y = 4;
         for (String l : lines) {
-            g.drawString(mc.font, l, 4, y, 0xFFFFFF, true);
+            g.drawString(mc.font, l, 4, y, 0xFFFFFFFF, true);
             y += 10;
         }
     }
