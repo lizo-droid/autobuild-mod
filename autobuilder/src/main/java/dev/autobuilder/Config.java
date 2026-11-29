@@ -19,6 +19,8 @@ public class Config {
     public int placeDelayTicks = 2;      // ticks between placements (20 ticks = 1 second)
     public int confirmTicks = 6;         // wait this long for the server to confirm a block
     public int maxRetries = 3;           // retries before a block is marked failed
+    public boolean autoWalk = true;          // walk to out-of-reach blocks by itself (when not flying)
+    public double walkStopDistance = 2.5;    // stop walking when this close (horizontally) to the next block
     public boolean followWhenFlying = true; // fly toward blocks that are out of reach
     public double hoverHeight = 3.0;     // how far above the target to hover while following
     public int scratchHotbarSlot = 8;    // hotbar slot (0-8) used when pulling items out of the inventory
